@@ -1,29 +1,47 @@
 from net_ops.checker import check_router_status, check_switch_status
+from tabulate import tabulate
+
+
+def display_header():
+    """Menampilkan header."""
+    print("=" * 40)
+    print("Nama  : Shavina Naura Putri")
+    print("NPM   : 25782055")
+    print("=" * 40)
+
+
+def display_menu():
+    """Menampilkan menu."""
+    print("\nMenu:")
+    print("1. Cek Status Router")
+    print("2. Cek Status Switch")
+    print("3. Keluar")
 
 
 def main():
-    print("Nama: Shavina Naura Putri")
-    print("NPM: 25782055")
+    """Program utama."""
+    display_header()
 
     while True:
-        print("\nMenu:")
-        print("1. Cek Status Router")
-        print("2. Cek Status Switch")
-        print("3. Keluar")
+        display_menu()
+        choice = input("Pilih menu (1-3): ")
 
-        pilihan = input("Pilih: ")
+        if choice == "1":
+            status = check_router_status()
+            table = [["Router", status]]
+            print(tabulate(table, headers=["Perangkat", "Status"], tablefmt="grid"))
 
-        if pilihan == "1":
-            print("Status Router:", check_router_status())
+        elif choice == "2":
+            status = check_switch_status()
+            table = [["Switch", status]]
+            print(tabulate(table, headers=["Perangkat", "Status"], tablefmt="grid"))
 
-        elif pilihan == "2":
-            print("Status Switch:", check_switch_status())
-
-        elif pilihan == "3":
+        elif choice == "3":
+            print("Keluar dari program.")
             break
 
         else:
-            print("Pilihan salah")
+            print("Pilihan tidak valid!")
 
 
 if __name__ == "__main__":
