@@ -29,12 +29,24 @@ def main():
         if choice == "1":
             status = check_router_status()
             table = [["Router", status]]
-            print(tabulate(table, headers=["Perangkat", "Status"], tablefmt="grid"))
+            print(
+                tabulate(
+                    table,
+                    headers=["Perangkat", "Status"],
+                    tablefmt="grid"
+                    )
+                )
 
         elif choice == "2":
             status = check_switch_status()
             table = [["Switch", status]]
-            print(tabulate(table, headers=["Perangkat", "Status"], tablefmt="grid"))
+            print(
+                tabulate(
+                    table,
+                    headers=["Perangkat", "Status"],
+                    tablefmt="grid"
+                    )
+                )
 
         elif choice == "3":
             print("Keluar dari program.")
