@@ -1,4 +1,4 @@
-from net_ops.checker import check_router_status, check_switch_status
+from netizen.ceker import check_router_status, check_switch_status
 from tabulate import tabulate
 
 
